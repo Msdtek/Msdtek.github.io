@@ -294,6 +294,30 @@ a {
     color: var(--text-dim);
 }
 
+.beta-invite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding: 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+}
+
+.beta-invite p {
+    margin-top: 4px;
+    color: var(--text-dim);
+}
+
+.beta-invite-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 .work-showcase {
     display: flex;
     flex-direction: column;
