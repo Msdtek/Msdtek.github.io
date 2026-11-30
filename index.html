@@ -76,17 +76,6 @@
                     <span class="count-badge">08 Proje</span>
                 </div>
 
-                <section class="beta-invite" aria-labelledby="beta-invite-title">
-                    <div>
-                        <h3 id="beta-invite-title">Android kapalı testine katılın</h3>
-                        <p>Keşif veya Reklamsız Kelime Oyunu’nu denemek için Google Play’de kullandığınız e-posta adresiyle davet isteyin.</p>
-                    </div>
-                    <div class="beta-invite-actions">
-                        <a href="#contact" class="pill-btn secondary-pill beta-join-btn" data-project="Keşif">Keşif için davet iste</a>
-                        <a href="#contact" class="pill-btn secondary-pill beta-join-btn" data-project="Reklamsız Kelime Oyunu">Kelime oyunu için davet iste</a>
-                    </div>
-                </section>
-
                 <div class="work-showcase">
                     
                     <!-- Proje 01: Football Quiz & Google Play Beta Oyunları -->
@@ -106,10 +95,10 @@
                                     Unity ile geliştirilen, futbolcu istatistiklerini otomatik web kazıma ile soru havuzuna dönüştüren mobil trivia oyunu. Google Play'de kapalı betada olan 2 oyunumdan biri; 5-6 ay içinde genel çıkışa hazırlanıyor.
                                 </p>
                                 
-                                <div class="beta-callout">
-                                    <i class="ri-flask-line"></i>
-                                    <span><strong>Test Etmek İster Misiniz?</strong> Google Play beta grubuma katılmak isterseniz bana mesaj atmanız yeterli.</span>
-                                </div>
+                                <a href="#contact" class="beta-callout beta-join-btn" data-project="Football Quiz" aria-label="Football Quiz için kapalı beta daveti iste">
+                                    <i class="ri-flask-line" aria-hidden="true"></i>
+                                    <strong>Kapalı beta daveti iste</strong>
+                                </a>
                             </div>
 
                             <div class="work-bottom">
@@ -143,10 +132,10 @@
                                     2 boyutlu matris algoritmalarında (grid yönetimi, tile birleştirme ve kaydırma mekaniği) uzmanlaşmak ve Google Play Console yayınlama/kapalı beta süreçlerini uçtan uca öğrenmek amacıyla Unity ile geliştirdiğim 2. mobil oyunum.
                                 </p>
                                 
-                                <div class="beta-callout">
-                                    <i class="ri-flask-line"></i>
-                                    <span><strong>Test Etmek İster Misiniz?</strong> Google Play kapalı beta test grubuma katılmak isterseniz bana mesaj atmanız yeterli.</span>
-                                </div>
+                                <a href="#contact" class="beta-callout beta-join-btn" data-project="2048 Matrix Puzzle" aria-label="2048 Matrix Puzzle için kapalı beta daveti iste">
+                                    <i class="ri-flask-line" aria-hidden="true"></i>
+                                    <strong>Kapalı beta daveti iste</strong>
+                                </a>
                             </div>
 
                             <div class="work-bottom">
@@ -175,6 +164,10 @@
                                     <h3 class="work-title">Keşif</h3>
                                 </div>
                                 <p class="work-desc">Şarkı önizlemelerini dinle, beğendiklerini kaydet ve arkadaşlarınla müzik uyumunu keşfet.</p>
+                                <a href="#contact" class="beta-callout beta-join-btn" data-project="Keşif" aria-label="Keşif için kapalı beta daveti iste">
+                                    <i class="ri-flask-line" aria-hidden="true"></i>
+                                    <strong>Kapalı beta daveti iste</strong>
+                                </a>
                             </div>
                             <div class="work-bottom">
                                 <div class="tags-list"><span>React Native</span><span>Expo</span><span>FastAPI</span></div>
@@ -215,6 +208,10 @@
                                     <h3 class="work-title">Reklamsız Kelime Oyunu</h3>
                                 </div>
                                 <p class="work-desc">Harfleri birleştirerek Türkçe bulmacaları tek başına çöz veya oda koduyla bir arkadaşınla aynı bulmacayı canlı oyna.</p>
+                                <a href="#contact" class="beta-callout beta-join-btn" data-project="Reklamsız Kelime Oyunu" aria-label="Reklamsız Kelime Oyunu için kapalı beta daveti iste">
+                                    <i class="ri-flask-line" aria-hidden="true"></i>
+                                    <strong>Kapalı beta daveti iste</strong>
+                                </a>
                             </div>
                             <div class="work-bottom">
                                 <div class="tags-list"><span>Unity</span><span>C#</span><span>Photon Fusion</span></div>
@@ -765,10 +762,15 @@
         const contactEmail = document.querySelector('#contact-form input[name="email"]');
 
         betaBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
+            btn.addEventListener('click', (event) => {
+                event.preventDefault();
                 closeModals();
                 msgField.value = `Merhaba Muhammed, ${btn.dataset.project} için Android kapalı test daveti almak istiyorum.`;
-                requestAnimationFrame(() => contactEmail.focus({ preventScroll: true }));
+                contactEmail.placeholder = 'Google Play e-posta adresiniz';
+                contactEmail.setAttribute('aria-label', contactEmail.placeholder);
+                if (location.hash !== btn.hash) history.pushState(null, '', btn.hash);
+                document.getElementById('contact').scrollIntoView();
+                contactEmail.focus({ preventScroll: true });
             });
         });
 
