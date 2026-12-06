@@ -411,6 +411,12 @@ a {
     overflow: hidden;
 }
 
+.kesif-download-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
 /* Beta Çağrı Kutusu */
 .beta-callout {
     background-color: var(--bg-surface-elevated);
